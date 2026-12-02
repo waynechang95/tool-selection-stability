@@ -1,0 +1,25 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "results/strong_baseline_bge_m3/manifest.json": "dabde15ccf622172fce9aa363e12e3ec8d2f37976c4c3b12e9d4917cb971b2e1",
+    "results/strong_baseline_bge_m3/per_query_metrics.json": "e4ab676c9fd86dbed10158e05ed57a4979b2c6b59e8657cb20ca0c25d1848b85",
+    "results/strong_baseline_decider_local_all500/manifest.json": "43e7da757155011c67f5ab7c4d5d3adcf7ba5efefa8efa80164295161429a44b",
+    "results/strong_baseline_decider_local_all500/summary.json": "386eae76d99136fdfefa0ae5c4026cdeb495c94e7efe606b0c40b7400cdb526c",
+    "../ToolBench/data/test_instruction/G1_instruction.json": "419b7d5e5b309b0f5582961516995ec28cd9da96ceb422f8d943fc4f63512362",
+    "../ToolBench/data/test_instruction/G2_instruction.json": "8fb00ecc2c42656750eece0067b97bc1d2b2d315eff716487ae2499e12cfabd2",
+    "../ToolBench/data/test_instruction/G3_instruction.json": "961deaef0561e6561ce6bb0ea6970248d5d626973542903417c78c573bfe7602"
+  },
+  "artifact_sha256": {
+    "queries.jsonl": "08cbd7a76480bb3d2d0dc24000557404da24e3c57c0b129b060cf612ac0681e3"
+  },
+  "notes": "Per-query A0–A4 metrics from the baseline and A5 from the local Decider summary. A2 coverage at 30 is computed from the frozen A2 shortlist and original relevance labels. Query text, tool documents and raw scores are omitted.",
+  "label_sha256": {
+    "G1_instruction.json": "419b7d5e5b309b0f5582961516995ec28cd9da96ceb422f8d943fc4f63512362",
+    "G2_instruction.json": "8fb00ecc2c42656750eece0067b97bc1d2b2d315eff716487ae2499e12cfabd2",
+    "G3_instruction.json": "961deaef0561e6561ce6bb0ea6970248d5d626973542903417c78c573bfe7602"
+  },
+  "methods": {
+    "baseline": "toolbench_historical_500",
+    "decider": "pplx-decider-v1.3"
+  }
+}

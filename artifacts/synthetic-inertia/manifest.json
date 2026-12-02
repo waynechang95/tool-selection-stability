@@ -1,0 +1,14 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "standalone/harness/runs/p0_baseline_sequential_20261109/episodes.jsonl": "2cd2234ec121b1269df3dd2c3b88f03447ddfec09f7c12669d15a1ac18bdf027",
+    "standalone/harness/runs/p1_narrative_closed_loop_20261109/episodes.jsonl": "ff668c9e32b1ab4cea740677023c1432d26533a55fc1ba4e7e4e71783c091246",
+    "standalone/harness/runs/p1_fixed_states_sequential_20261109/requests.jsonl": "e3837c8c777c9576fd11bb0a00e1e4501433e71c0064eb24395169fa4bc7d9e9",
+    "results/paper_development_20261109/analysis/comparison.json": "e4c66d65efb682a82ade7ea67ba31797f6d1241ad7598ecfb1dbe36f446b26b0"
+  },
+  "artifact_sha256": {
+    "episodes.jsonl": "373296349bb64de0faf50d8c3a8646fc23f90861b3584766cc2816b6e02ff307",
+    "fixed-state-decisions.jsonl": "70fedeb03ee1338599005eab3dece9d728eeda721876de75436874215ef94d32"
+  },
+  "notes": "Closed-loop outcomes and action counts from two state templates; fixed-state decisions carry the shortest-path action labels. Model prompts and raw responses are omitted."
+}

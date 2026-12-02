@@ -1,0 +1,22 @@
+{
+  "name": "laya-engineering-smoke",
+  "dataset": "../../laya/data/tasks.jsonl",
+  "service_url": "http://127.0.0.1:8000",
+  "max_steps": 6,
+  "variants": 1,
+  "seed": 1000,
+  "request_timeout_seconds": 30,
+  "policies": [
+    {
+      "id": "none",
+      "name": "none"
+    },
+    {
+      "id": "fixed_0.1",
+      "name": "fixed",
+      "strength": 0.1
+    }
+  ],
+  "model_manifest": "../../laya/models/c517d8f70fb63a87.json",
+  "expected_device": "mps"
+}

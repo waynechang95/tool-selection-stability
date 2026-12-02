@@ -1,0 +1,53 @@
+# configs/laya_experiment.yaml — Laya System-1 Tool Stability Experiment Config
+experiment:
+  name: laya_tool_stability_ablation
+  description: >
+    Evaluate Laya System-1 model (Convai Innovations) as tool candidate ranker
+    and semantic trajectory judge across inertia policies (none, fixed, margin, adaptive, graph_aware).
+
+model:
+  name: convaiinnovations/laya
+  backend: auto       # 'auto' (prefers real laya package, falls back to mock), 'laya', or 'mock'
+  device: cpu         # 'cpu', 'cuda', or 'mps'
+  preload: true
+
+dataset:
+  source: toolbench   # 'toolbench' (using ToolBench data) or 'synthetic'
+  path: ../ToolBench/data
+  split: G1           # 'G1', 'G2', or 'G3'
+  limit: 20           # Number of tasks to run per experiment
+
+retrieval:
+  top_k: 15
+  use_graph: true
+
+inertia_policies:
+  - type: none
+
+  - type: fixed
+    strength: 0.35
+    decay: 0.7
+
+  - type: margin
+    margin: 0.15
+
+  - type: adaptive
+    base_strength: 0.4
+
+  - type: graph_aware
+    strength: 0.4
+    self_weight: 0.1
+
+evaluation:
+  enable_laya_judge: true
+  rubric_levels: 5
+  metrics:
+    - switching_rate
+    - gold_recall
+    - transition_justification
+    - trajectory_score
+    - thrashing_probability
+
+output:
+  dir: results
+  format: json

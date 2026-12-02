@@ -1,0 +1,5 @@
+# BM25 + invocation inertia, no graph  (PLANNED — inertia not yet implemented)
+retrieval: {seed_k: 5, use_graph: false}
+graph: {use_co: false, use_chain: false, gate: false}
+inertia: {type: fixed, strength: 0.3}   # PLANNED
+selection: {model: gemma-4-31B-it, top_k: 15}

@@ -1,0 +1,42 @@
+{
+  "dataset": "toolbench_historical_500",
+  "split": "development",
+  "source": "../ToolBench/data/test_instruction",
+  "reuse_a0": "results/strong_baseline_20261116",
+  "seed": 42,
+  "expected_tasks": 500,
+  "expected_tools": 2024,
+  "dense": {
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "model": "bge-m3:latest",
+    "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "dimension": 1024,
+    "batch_size": 16,
+    "truncate": false,
+    "query_prefix": null
+  },
+  "hybrid": {
+    "source_top_n": 50,
+    "rrf_constant": 60,
+    "candidate_count": 30
+  },
+  "reranker": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "variant": "MiniLM_FP64",
+    "revision": "ce0834f22110de6d9222af7a7a03628121708969",
+    "local_path": "models/minilm-ce0834f",
+    "device": "cpu",
+    "dtype": "float64",
+    "batch_size": 16,
+    "max_length": 512
+  },
+  "laya": {
+    "variant": "pairwise_relevance_choice2",
+    "metadata_path": "standalone/laya/models/c517d8f70fb63a87.json",
+    "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+    "device": "cpu"
+  },
+  "primary_k": 10,
+  "timing": "one inference per missing query or pair; stage wall-clock, not fair end-to-end latency benchmark"
+}

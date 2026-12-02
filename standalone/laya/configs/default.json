@@ -1,0 +1,16 @@
+{
+  "model": {
+    "repo": "convaiinnovations/laya",
+    "revision": "main",
+    "subfolder": null,
+    "device": "cpu",
+    "seed": 42
+  },
+  "dataset": "data/tasks.jsonl",
+  "max_steps": 6,
+  "policies": [
+    {"name": "none"},
+    {"name": "fixed", "strength": 0.2},
+    {"name": "margin", "margin": 0.15}
+  ]
+}

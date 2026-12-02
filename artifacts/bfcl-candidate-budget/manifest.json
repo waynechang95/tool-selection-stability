@@ -1,0 +1,21 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "results/bfcl_gemma31b_full128/manifest.json": "145421b117fad27d417299b03ffdcd4dc585225615a98984db1f588489501c5c",
+    "results/bfcl_gemma31b_full128/plan.json": "17b3f3f09cea1f51a4db4e52a471951d70afcca20aa93aa6a97565812611e4e6",
+    "results/bfcl_gemma31b_full128/episodes.jsonl": "8eede3bfa4e8d0e01f62a4e4390f7bddd11398ffbe169247d816ef4361e16b0c",
+    "results/bfcl_gemma31b_full128/requests.jsonl": "a4c36c2ee54a2ade1c768407efb0f3193c864efa409b3d7f6a8c2fac179fce79",
+    "results/bfcl_gemma31b_full128/laya_decisions.jsonl": "60aa0b5a687704b1866b1990c0a00bebb257e4e9e5514050fe028c6b933b8b41",
+    "results/bfcl_gemma31b_full128/summary.json": "827d778307c7988540e97e0116cfbcd0c7fead7467545712f54e7c1f35ea946d"
+  },
+  "artifact_sha256": {
+    "episodes.jsonl": "0cc49ae1e58dd0092596c9372b8468699ffd1edcc893837f463b4952ae0cc534"
+  },
+  "notes": "One row per planned job. The first completed episode wins, otherwise keep the latest attempt. Token and elapsed cost includes all recorded attempts. Prompts, tool arguments and model text are omitted.",
+  "executor": {
+    "model_id": "unsloth/gemma-4-31B-it-GGUF:Q4_K_M",
+    "requested_model": "gemma4 31b",
+    "context_length": 32768
+  },
+  "laya_revision": "7b928d828b7b0e022f929d9bd2e44165aa270148"
+}

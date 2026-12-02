@@ -1,0 +1,5 @@
+# BM25-only retrieval, no graph, no inertia  (DONE on BFCL)
+retrieval: {seed_k: 5, use_graph: false}
+graph: {use_co: false, use_chain: false, gate: false}
+inertia: {type: none}          # PLANNED
+selection: {model: gemma-4-31B-it, top_k: 15}

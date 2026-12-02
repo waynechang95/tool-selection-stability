@@ -1,0 +1,60 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "results/bfcl_graph_rank_gate_v1/manifest.json": "eefc166008cd4ea3cd7f097b4dc660d1be3846097be861055bcc0cb6078956e3",
+    "results/bfcl_graph_rank_gate_v1/states.jsonl": "91f77fe5d76776f5625041ddc7840af32467a95efd558628ea0a9293f4786288",
+    "results/bfcl_graph_fixed_state_v1/states.jsonl": "9d8c12d7e9aa50a5c9b6a977d81466d6ab4c1b2f8e227aa3e47d47d26b09b4d5",
+    "results/bfcl_graph_fixed_state_v1/manifest.json": "14e86eb65ed7f3b2cf7c857791460cf0fc8c8b8a06f145235235aa4db7d17837",
+    "data/tool_graphs/bfcl_public_schema_v1/graph_manifest.json": "a7105a83c1336d32e07c010ab683a1d65eab6dda8745bb0fc24ebde3d0c4a50c",
+    "data/tool_graphs/bfcl_public_schema_v1/schema_graph.json": "f3409b03283109475cadbd65dd5fda4fba13f0a38d91fbd6f71826627254f10a",
+    "results/bfcl_graph_closed_loop_v1/summary.json": "4cb3a017d7b0d8e219a4c8b5b0aadb127aee76127a3bdb7e57b4102217de48d0",
+    "results/bfcl_graph_expansion_40_v1/summary.json": "8ef05ea1051fba59dcd32ac3a4b60f0e68ecd8d55f20f2472e9773d5c26df60b"
+  },
+  "artifact_sha256": {
+    "closed-loop-12.jsonl": "45c521e7a10855625d805345fa45eff40ed6a28bf577a84207df5a2e94c60917",
+    "closed-loop-40.jsonl": "990963fedfd4957048caa4f5b8119eb214cec20fb373ed5ec49f759e7d1a9d1b",
+    "states.jsonl": "8b71be45fd01f64b66ac83b38a1351a5d2f4a4edc8d97b50e001e75f9b25a5a7"
+  },
+  "notes": "Joined original states with the one-slot variants by job and turn. Saved only IDs and ranks. Closed-loop pair records are projected from the final summaries.",
+  "graph_policy": {
+    "seed_count": 5,
+    "k": 10,
+    "max_replacements": 1,
+    "gated_rank_range": [
+      11,
+      15
+    ],
+    "priority": "edge weight sum descending, BM25 rank, tool ID",
+    "fallback": "unchanged B1",
+    "control": "one slot, any rank below top10"
+  },
+  "graph_build": {
+    "backends_with_outgoing_edges": [
+      "MessageAPI",
+      "TicketAPI",
+      "TradingBot",
+      "TravelAPI",
+      "TwitterAPI"
+    ],
+    "builder_sha256": "63a87dcd28ede8ec9ee8acbb09ca39380d9e4f31676fdea8cc35da075a6be90f",
+    "edges": 33,
+    "inputs_sha256": {
+      "gorilla_file_system.json": "c4c1b741c71e2a17c97a5dc9c4a91d89978c4eaece56494d14272d5df6c650e9",
+      "math_api.json": "83fa31708c89442bdcf12ac4dfbe3be8663ec9183a1b1524a9fda98164bc7e0b",
+      "message_api.json": "4d58ea933a5d2b280d7a52366617fb47fecd333d7b0e08e724db6fa12fb5f847",
+      "posting_api.json": "87f9fc404a06e4107d7c366f1399c596440e84c16cb119faf374b2f532d86e8b",
+      "ticket_api.json": "31324e0380782664fe82ba05bd23517808ad55692b45a5fe7c3d4d395fe4f0f8",
+      "trading_bot.json": "1a7933fd8f0cb8fbec38aeae05cb8c24132747cad4904fe1c13ac3d01fc22c2d",
+      "travel_booking.json": "f17b950c13adddf41d0848077df58788252e4c2e7cad5cfa71c8c4bf04f57b26",
+      "vehicle_control.json": "0c8a66292844874ef7b168f343bc394d8615d2d9e1f4387999a9ee23011eac78"
+    },
+    "mode": "conservative_manual_semantic_rules",
+    "nodes": 128,
+    "outputs_sha256": {
+      "schema_graph.json": "f3409b03283109475cadbd65dd5fda4fba13f0a38d91fbd6f71826627254f10a",
+      "tool_inventory.jsonl": "c970a4c3fa6dfd219478acad75ead7446c790357ff8b35bf3ede7a05fc437e16"
+    },
+    "source_scope": "public_function_documents_only",
+    "tools_with_outgoing_edges": 11
+  }
+}

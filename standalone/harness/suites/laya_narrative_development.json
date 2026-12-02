@@ -1,0 +1,48 @@
+{
+  "name": "laya-narrative-development",
+  "dataset": "../../laya/data/tasks.jsonl",
+  "service_url": "http://127.0.0.1:8000",
+  "max_steps": 6,
+  "variants": 3,
+  "seed": 1000,
+  "request_timeout_seconds": 30,
+  "policies": [
+    {
+      "id": "none",
+      "name": "none"
+    },
+    {
+      "id": "fixed_0.1",
+      "name": "fixed",
+      "strength": 0.1
+    },
+    {
+      "id": "fixed_0.2",
+      "name": "fixed",
+      "strength": 0.2
+    },
+    {
+      "id": "fixed_0.35",
+      "name": "fixed",
+      "strength": 0.35
+    },
+    {
+      "id": "margin_0.05",
+      "name": "margin",
+      "margin": 0.05
+    },
+    {
+      "id": "margin_0.15",
+      "name": "margin",
+      "margin": 0.15
+    },
+    {
+      "id": "margin_0.25",
+      "name": "margin",
+      "margin": 0.25
+    }
+  ],
+  "model_manifest": "../../laya/models/c517d8f70fb63a87.json",
+  "expected_device": "mps",
+  "state_template": "narrative"
+}

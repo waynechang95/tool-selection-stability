@@ -1,0 +1,5 @@
+# Full: BM25 + graph + graph-aware inertia  (PLANNED — target configuration, RQ4)
+retrieval: {seed_k: 5, use_graph: true}
+graph: {use_co: true, use_chain: true, gate: true, gate_tau: 0.15}
+inertia: {type: graph_aware, strength: 0.3}   # PLANNED
+selection: {model: gemma-4-31B-it, top_k: 15}

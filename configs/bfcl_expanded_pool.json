@@ -1,0 +1,92 @@
+{
+  "experiment": "bfcl_expanded_pool_bm25_development",
+  "status": "executable_development_harness_requires_real_service_validation",
+  "dataset": "BFCL_v4_multi_turn_base",
+  "split": "historically_explored_development",
+  "seed": 42,
+  "pool": {
+    "sizes": [
+      32,
+      64
+    ],
+    "executable_only": true,
+    "nested": true
+  },
+  "retrieval": {
+    "method": "bm25",
+    "k1": 1.5,
+    "b": 0.75,
+    "tokenizer": "NFKC_casefold_ascii_alphanumeric",
+    "idf": "positive_log1p",
+    "initial_k": 30,
+    "primary_k": 10,
+    "curve_k": [
+      5,
+      15
+    ],
+    "dense_enabled": false
+  },
+  "methods": {
+    "B0": "original_tools_gemma",
+    "Bfull": "expanded_pool_all_tools_gemma",
+    "B1": "bm25_top10_gemma",
+    "B2": "disabled_dense_hybrid",
+    "B3": "bm25_top30_minilm_top10_gemma",
+    "B4R": "bm25_top30_laya_top10_gemma_conditional_on_token_audit",
+    "B4S": "laya_selects_gemma_fills_only_selected_tool_separate_diagnostic"
+  },
+  "reranker": {
+    "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "ce0834f22110de6d9222af7a7a03628121708969",
+    "device": "cpu",
+    "dtype": "float64",
+    "attention": "eager",
+    "batch_size": 16,
+    "max_length": 512,
+    "local_path": "models/minilm-ce0834f"
+  },
+  "executor": {
+    "requested_model": "gemma4 31b",
+    "server_listen_url": "http://0.0.0.0:8081",
+    "base_url": "http://127.0.0.1:8081/v1",
+    "model_id": "unsloth/gemma-4-31B-it-GGUF:Q4_K_M",
+    "model_id_env": "BFCL_GEMMA_MODEL_ID",
+    "api_key_env": "BFCL_GEMMA_API_KEY",
+    "interface": "openai_chat_completions_prompt_calls",
+    "temperature": 0,
+    "max_output_tokens": 2048,
+    "concurrency": 1,
+    "request_timeout_seconds": 120,
+    "transport_retries": 1,
+    "native_tool_calling": "requires_separate_preflight",
+    "model_revision": null,
+    "context_length": 32768,
+    "quantization": "Q4_K_M",
+    "server_owner": "llamacpp",
+    "model_identity_evidence": "user_supplied_v1_models_response",
+    "stop_sequences": [
+      "<tool_call|>"
+    ]
+  },
+  "evaluation": {
+    "judge": "official_bfcl_deterministic",
+    "llm_judge": false,
+    "bootstrap_samples": 2000,
+    "bootstrap_unit": "audited_task_family_else_deduplicated_task_with_limitation"
+  },
+  "runner": {
+    "methods": [
+      "B0",
+      "Bfull",
+      "B1",
+      "B3"
+    ],
+    "smoke_tasks": 10,
+    "max_decisions_per_turn": 20,
+    "max_tool_calls_per_episode": 100,
+    "retrieval_history_char_budget": 12000,
+    "call_format": "python_literal_list",
+    "limits_source": "custom_development_limits_not_official_defaults",
+    "laya": "B4R opt-in; token visibility gate may block; B4S not implemented"
+  }
+}

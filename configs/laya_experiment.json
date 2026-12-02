@@ -1,0 +1,44 @@
+{
+  "experiment": {
+    "name": "laya_tool_stability_ablation",
+    "description": "Evaluate Laya System-1 model (Convai Innovations) as tool candidate ranker and semantic trajectory judge across inertia policies."
+  },
+  "model": {
+    "name": "convaiinnovations/laya",
+    "backend": "auto",
+    "device": "cpu",
+    "preload": true
+  },
+  "dataset": {
+    "source": "toolbench",
+    "path": "../ToolBench/data",
+    "split": "G1",
+    "limit": 20
+  },
+  "retrieval": {
+    "top_k": 15,
+    "use_graph": true
+  },
+  "inertia_policies": [
+    { "type": "none" },
+    { "type": "fixed", "strength": 0.35, "decay": 0.7 },
+    { "type": "margin", "margin": 0.15 },
+    { "type": "adaptive", "base_strength": 0.4 },
+    { "type": "graph_aware", "strength": 0.4, "self_weight": 0.1 }
+  ],
+  "evaluation": {
+    "enable_laya_judge": true,
+    "rubric_levels": 5,
+    "metrics": [
+      "switching_rate",
+      "gold_recall",
+      "transition_justification",
+      "trajectory_score",
+      "thrashing_probability"
+    ]
+  },
+  "output": {
+    "dir": "results",
+    "format": "json"
+  }
+}
