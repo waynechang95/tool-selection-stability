@@ -1,0 +1,4 @@
+{"task":"multi_turn_base_128","turn":1,"decision":1,"previous":"TradingBot__get_stock_info","target":"TradingBot__place_order","ranks":{"graph":1,"undirected":1,"directed":1}}
+{"task":"multi_turn_base_40","turn":1,"decision":1,"previous":"GorillaFileSystem__cd","target":"GorillaFileSystem__cp","ranks":{"graph":1,"undirected":1,"directed":1}}
+{"task":"multi_turn_base_184","turn":0,"decision":1,"previous":"TravelAPI__get_flight_cost","target":"TravelAPI__book_flight","ranks":{"graph":1,"undirected":1,"directed":1}}
+{"task":"multi_turn_base_188","turn":0,"decision":1,"previous":"TravelAPI__list_all_airports","target":"TravelAPI__get_flight_cost","ranks":{"graph":1,"undirected":1,"directed":1}}

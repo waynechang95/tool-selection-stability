@@ -1,0 +1,137 @@
+{
+  "toolbench-retrieval": {
+    "source": "§4.1 main comparison and full-pool A6 archived summary",
+    "metrics": {
+      "cohort": {"queries": 500, "a2_all_at_30": 330, "a2_recall_at_30": 0.8099},
+      "methods": {
+        "A0": {"recall_at_10": 0.6056, "ndcg_at_10": 0.5479, "all_at_10_count": 202},
+        "A1": {"recall_at_10": 0.6634, "ndcg_at_10": 0.5792, "all_at_10_count": 222},
+        "A2": {"recall_at_10": 0.7063, "ndcg_at_10": 0.6246, "all_at_10_count": 251},
+        "A3": {"recall_at_10": 0.6393, "ndcg_at_10": 0.5486, "all_at_10_count": 202},
+        "A4": {"recall_at_10": 0.6735, "ndcg_at_10": 0.5230, "all_at_10_count": 233},
+        "A5": {"recall_at_10": 0.7752, "ndcg_at_10": 0.7074, "all_at_10_count": 310},
+        "A6": {"recall_at_10": 0.7961, "ndcg_at_10": 0.6965, "all_at_10_count": 322}
+      },
+      "archived_cost": {
+        "A5": {"scored": 15000, "input_tokens": 3313078},
+        "A6": {"scored": 1012000, "input_tokens": 199464480}
+      }
+    }
+  },
+  "bfcl-graph-fixed-state": {
+    "source": "§4.2 fixed-state results and §4.3 closed-loop graph diagnostics",
+    "metrics": {
+      "pools": {
+        "32": {"scored_states": 597, "methods": {
+          "BM25": {"all_at_10_task_macro": 0.6618},
+          "up_to_three": {"rescued": 4, "displaced": 10},
+          "one_slot": {"rescued": 3, "displaced": 5},
+          "one_slot_ranks_11_to_15": {"all_at_10_task_macro": 0.6596, "rescued": 3, "displaced": 4}
+        }},
+        "64": {"scored_states": 731, "methods": {
+          "BM25": {"all_at_10_task_macro": 0.6044},
+          "up_to_three": {"rescued": 6, "displaced": 14},
+          "one_slot": {"rescued": 4, "displaced": 8},
+          "one_slot_ranks_11_to_15": {"all_at_10_task_macro": 0.6079, "rescued": 4, "displaced": 3}
+        }}
+      },
+      "closed_loop": {
+        "12": {"planned": 12, "bm25_success": 3, "graph_success": 3, "flipped": 0},
+        "40": {"planned": 40, "bm25_success": 6, "graph_success": 6, "flipped": 0}
+      }
+    }
+  },
+  "bfcl-candidate-budget": {
+    "source": "§4.3 200-task comparison and archived pair table",
+    "metrics": {
+      "groups": {
+        "Bfull": {"planned": 200, "completed": 195, "success": 156, "input_tokens": 47266604},
+        "B1": {"planned": 200, "completed": 198, "success": 36, "input_tokens": 4363085},
+        "B4R_choice2": {"planned": 200, "completed": 197, "success": 2, "input_tokens": 2582053}
+      },
+      "paired": {"Bfull / B1": {"common": 193, "both": 33, "left_only": 122, "right_only": 3, "neither": 35, "unresolved": 7}},
+      "three_way": {"common": 190, "success": {"Bfull": 154, "B1": 36, "B4R_choice2": 2}}
+    }
+  },
+  "synthetic-inertia": {
+    "source": "§4.4 fixed-reuse baseline, natural-language table",
+    "metrics": {
+      "independent_tasks": 3, "fixed_cases": 9,
+      "narrative_paired_success": {"common": 7, "mean_steps": {"none": 3.4285714285714284, "margin_0.05": 4.142857142857143}},
+      "fixed_state": {
+        "current": {"requests": 72, "correct": 39},
+        "completed": {"requests": 72, "correct": 42},
+        "narrative": {"requests": 72, "correct": 54}
+      },
+      "policies": {"narrative": {
+        "none": {"episodes": 9, "successes": 7},
+        "fixed_0.1": {"episodes": 9, "successes": 6},
+        "fixed_0.2": {"episodes": 9, "successes": 6},
+        "fixed_0.35": {"episodes": 9, "successes": 1},
+        "margin_0.05": {"episodes": 9, "successes": 7},
+        "margin_0.15": {"episodes": 9, "successes": 6},
+        "margin_0.25": {"episodes": 9, "successes": 4}
+      }},
+      "narrative_overrides": {
+        "none": {"eligible": 27, "overrides": 0},
+        "fixed_0.1": {"eligible": 33, "overrides": 7},
+        "fixed_0.2": {"eligible": 38, "overrides": 12},
+        "fixed_0.35": {"eligible": 44, "overrides": 23},
+        "margin_0.05": {"eligible": 32, "overrides": 5},
+        "margin_0.15": {"eligible": 36, "overrides": 10},
+        "margin_0.25": {"eligible": 42, "overrides": 18}
+      }
+    }
+  },
+  "bfcl-history-sequence": {
+    "source": "§4.4 historical inventory and 1211 retrospective pilot summary",
+    "metrics": {
+      "historical": {"planned_tasks": 200, "tasks_with_steps": 196, "adjacent_pairs": 340, "repeats": 67, "switches": 273, "public_graph_overlap": 8, "archived_legacy_joint_triggers": 0},
+      "pilot": {
+        "scored_states": 4, "scored_tasks": 4, "different_target_rank": 0,
+        "metrics": {
+          "graph": {"hit_at_10": 1, "mrr_at_10": 1.0},
+          "undirected": {"hit_at_10": 1, "mrr_at_10": 1.0},
+          "directed": {"hit_at_10": 1, "mrr_at_10": 1.0}
+        },
+        "archived_counts": {"planned_tasks": 25, "completed_archived_tasks": 24, "training_tasks": 31, "training_directed_edges": 30,
+          "model_requests": 0, "counts": {"after_successful_single_call": 127, "unmatched_reference_prefix": 99,
+            "remaining_reference_not_singleton": 24, "undirected_supported": 4, "directed_supported": 4, "different_rankings": 1}}
+      }
+    }
+  },
+  "bfcl-recent-graph": {
+    "source": "1206 fixed-state and 1209 paired closed-loop archived summaries",
+    "metrics": {
+      "fixed": {
+        "tasks": 200, "states": 734, "scored_states": 731, "rescued": 1, "displaced": 0,
+        "task_macro_all_at_10": {"BM25": 0.5935, "B4R_decider": 0.8663, "B4R_graph_decider": 0.8673}
+      },
+      "archived_progress": {
+        "bfcl_1210_closed175_nograph_v2": {
+          "groups": {
+            "31b/B4R_decider": {"planned": 175, "attempted": 137, "completed": 133, "success": 70},
+            "e4b/B4R_decider": {"planned": 175, "attempted": 137, "completed": 57, "success": 26}
+          }
+        },
+        "bfcl_decider_8k_choice_e4b_closed100_v2": {
+          "groups": {
+            "e4b/B4R_decider": {"planned": 100, "attempted": 25, "completed": 14},
+            "e4b/B4R_graph_decider": {"planned": 100, "attempted": 25, "completed": 14}
+          },
+          "paired": {"e4b": {"common": 13}}
+        }
+      },
+      "archived_closed": {
+        "groups": {
+          "31b/B4R_decider": {"planned": 25, "attempted": 25, "completed": 24, "success": 14},
+          "31b/B4R_graph_decider": {"planned": 25, "attempted": 25, "completed": 24, "success": 14, "graph_selected_steps": 18, "graph_called_steps": 0},
+          "e4b/B4R_decider": {"planned": 25, "attempted": 25, "completed": 14, "success": 5},
+          "e4b/B4R_graph_decider": {"planned": 25, "attempted": 25, "completed": 15, "success": 4}
+        },
+        "paired": {"31b": {"common": 24, "both": 14, "base_only": 0, "graph_only": 0, "neither": 10},
+                   "e4b": {"common": 14, "both": 4, "base_only": 1, "graph_only": 0, "neither": 9}}
+      }
+    }
+  }
+}

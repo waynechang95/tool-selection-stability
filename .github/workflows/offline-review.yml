@@ -1,0 +1,26 @@
+name: Offline review
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Verify evidence and exercise regressions
+        run: |
+          python -S scripts/verify_results.py
+          python -S tests/test_verify_results.py
+          python -S tests/test_inertia.py
+          python -S tests/test_laya_pipeline.py
+      - name: Run mock pipeline
+        run: |
+          python -S scripts/run_laya_pipeline.py --dataset synthetic --backend mock --limit 2 --output results/mock-smoke.json
+          test -s results/mock-smoke.json
+          test -s results/mock-smoke.tsv

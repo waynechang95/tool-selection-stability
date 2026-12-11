@@ -8,7 +8,8 @@
   },
   "artifact_sha256": {
     "episodes.jsonl": "373296349bb64de0faf50d8c3a8646fc23f90861b3584766cc2816b6e02ff307",
-    "fixed-state-decisions.jsonl": "70fedeb03ee1338599005eab3dece9d728eeda721876de75436874215ef94d32"
+    "fixed-state-decisions.jsonl": "70fedeb03ee1338599005eab3dece9d728eeda721876de75436874215ef94d32",
+    "narrative-decisions.jsonl": "a44bfde8c3ee0ea2804f3b528b4042042826335d44220b888ef0ede3aac17407"
   },
-  "notes": "Closed-loop outcomes and action counts from two state templates; fixed-state decisions carry the shortest-path action labels. Model prompts and raw responses are omitted."
+  "notes": "Synthetic episode results and fixed-state decisions, with original choice probabilities for the narrative baseline audit."
 }

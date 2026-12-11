@@ -18,4 +18,6 @@
 python3 scripts/verify_results.py bfcl-graph-fixed-state
 ```
 
+12/06 的 128 工具池 Decider 比較與 12/09 的閉環結果見 [近期圖比較](bfcl-recent-graph.md)。
+
 固定狀態工件包含每回合的參考工具與各策略交付的十個工具。閉環工件採各診斷批次最終配對結果。 [逐回合資料](../../artifacts/bfcl-graph-fixed-state/states.jsonl) · [12 題配對](../../artifacts/bfcl-graph-fixed-state/closed-loop-12.jsonl) · [40 題配對](../../artifacts/bfcl-graph-fixed-state/closed-loop-40.jsonl) · [回合重播](../../standalone/bfcl_expanded/graph_fixed_state.py) · [替換規則](../../standalone/bfcl_expanded/graph_rank_gate.py)

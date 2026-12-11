@@ -1,0 +1,44 @@
+{
+  "bfcl_1210_closed175_nograph_v2": {
+    "groups": {
+      "31b/B4R_decider": {
+        "planned": 175,
+        "attempted": 137,
+        "completed": 133,
+        "success": 70
+      },
+      "e4b/B4R_decider": {
+        "planned": 175,
+        "attempted": 137,
+        "completed": 57,
+        "success": 26
+      }
+    },
+    "paired": {}
+  },
+  "bfcl_decider_8k_choice_e4b_closed100_v2": {
+    "groups": {
+      "e4b/B4R_decider": {
+        "planned": 100,
+        "attempted": 25,
+        "completed": 14,
+        "success": 4
+      },
+      "e4b/B4R_graph_decider": {
+        "planned": 100,
+        "attempted": 25,
+        "completed": 14,
+        "success": 5
+      }
+    },
+    "paired": {
+      "e4b": {
+        "common": 13,
+        "both": 4,
+        "base_only": 0,
+        "graph_only": 0,
+        "neither": 9
+      }
+    }
+  }
+}

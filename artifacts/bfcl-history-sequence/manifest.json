@@ -1,0 +1,18 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "results/bfcl_gemma31b_full128/plan.json": "17b3f3f09cea1f51a4db4e52a471951d70afcca20aa93aa6a97565812611e4e6",
+    "results/bfcl_gemma31b_full128/steps.jsonl": "e42f93c4836fc30cf308a3a770a6d21066b1a1e7fe77306b56b6c69e5d2c3113",
+    "data/tool_graphs/bfcl_public_schema_v1/schema_graph.json": "f3409b03283109475cadbd65dd5fda4fba13f0a38d91fbd6f71826627254f10a",
+    "results/bfcl_1208/audit_full.json": "ea7caf369ce940c90e5eb2767ba7e0facd6013ca0c3cc7ff0712be2675da5939",
+    "results/bfcl_1211_fixed/states.json": "e1caedfaf252ca85ec706da6625c2efbc0a6a3e387625a0bdddb23bed2eaa301",
+    "results/bfcl_1211_fixed/summary.json": "fee1e5b697d4988c29351ce4e23e87c05ef410d4e14b503bb4a9eb75e32294b8"
+  },
+  "artifact_sha256": {
+    "historical-cohort.json": "706440230a040479d17805de7357973b18cec1ad053fcd7dcbb95ccb1d92efee",
+    "historical-pairs.jsonl": "f4f51ffb38fb9c77dac2e251bb8c5c38ec965438f8f3583bec889a28737cabb0",
+    "pilot-states.jsonl": "26555e0f9f265f09a0cf3b106fdd46f0cbb03ae07a4407ca6db292345b6a4f30",
+    "pilot-summary.json": "3ab2e8cc72ea8dc1c1c3a52ce93e50a5d4394a3c4bec3e148570e1122a832201"
+  },
+  "notes": "B1 pairs are archived observations and include erroneous actions. The 1211 pilot uses a separate run and successful training episodes filtered by exact BFCL tool path."
+}

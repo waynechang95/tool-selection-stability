@@ -1,0 +1,18 @@
+{
+  "A5": {
+    "scored": 15000,
+    "request_seconds": 11811.28876378946,
+    "input_tokens": 3313078,
+    "input_tokens_missing": 0,
+    "output_tokens": 0,
+    "output_tokens_missing": 0
+  },
+  "A6": {
+    "scored": 1012000,
+    "request_seconds": 773564.8733549528,
+    "input_tokens": 199464480,
+    "input_tokens_missing": 0,
+    "output_tokens": 0,
+    "output_tokens_missing": 0
+  }
+}

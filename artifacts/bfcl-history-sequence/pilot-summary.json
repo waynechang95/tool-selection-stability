@@ -1,0 +1,34 @@
+{
+  "scope": "retrospective development pilot; exact BFCL tool-path separation",
+  "planned_tasks": 25,
+  "completed_archived_tasks": 24,
+  "training_tasks": 31,
+  "training_directed_edges": 30,
+  "scored_tasks": 4,
+  "scored_states": 4,
+  "counts": {
+    "after_successful_single_call": 127,
+    "unmatched_reference_prefix": 99,
+    "remaining_reference_not_singleton": 24,
+    "undirected_supported": 4,
+    "directed_supported": 4,
+    "different_rankings": 1
+  },
+  "different_target_rank": 0,
+  "metrics": {
+    "graph": {
+      "mrr_at_10": 1.0,
+      "hit_at_10": 1
+    },
+    "undirected": {
+      "mrr_at_10": 1.0,
+      "hit_at_10": 1
+    },
+    "directed": {
+      "mrr_at_10": 1.0,
+      "hit_at_10": 1
+    }
+  },
+  "strength": 0.1,
+  "model_requests": 0
+}

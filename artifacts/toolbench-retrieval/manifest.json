@@ -7,12 +7,16 @@
     "results/strong_baseline_decider_local_all500/summary.json": "386eae76d99136fdfefa0ae5c4026cdeb495c94e7efe606b0c40b7400cdb526c",
     "../ToolBench/data/test_instruction/G1_instruction.json": "419b7d5e5b309b0f5582961516995ec28cd9da96ceb422f8d943fc4f63512362",
     "../ToolBench/data/test_instruction/G2_instruction.json": "8fb00ecc2c42656750eece0067b97bc1d2b2d315eff716487ae2499e12cfabd2",
-    "../ToolBench/data/test_instruction/G3_instruction.json": "961deaef0561e6561ce6bb0ea6970248d5d626973542903417c78c573bfe7602"
+    "../ToolBench/data/test_instruction/G3_instruction.json": "961deaef0561e6561ce6bb0ea6970248d5d626973542903417c78c573bfe7602",
+    "results/strong_baseline_decider_a6_all500/manifest.json": "62a22d51ca395c54ab038b7c7636c0354cc1e7a58de678a48272823b8bb6504e",
+    "results/strong_baseline_decider_a6_all500/summary.json": "1e6182f56900bb3a3497165f654ff6286160e7047a8b09368fc3c0d6d90737a5"
   },
   "artifact_sha256": {
-    "queries.jsonl": "08cbd7a76480bb3d2d0dc24000557404da24e3c57c0b129b060cf612ac0681e3"
+    "queries.jsonl": "08cbd7a76480bb3d2d0dc24000557404da24e3c57c0b129b060cf612ac0681e3",
+    "rankings.jsonl": "b36fc834478bc909eb2574c61a1cdae1ee8b71237ea563e3d3c657e8ab73be62",
+    "full-pool-cost.json": "972d72f090b8804e1940cf1d5a9204ce1bdd6673b0cb51a41bbff6f56a1c5b78"
   },
-  "notes": "Per-query A0–A4 metrics from the baseline and A5 from the local Decider summary. A2 coverage at 30 is computed from the frozen A2 shortlist and original relevance labels. Query text, tool documents and raw scores are omitted.",
+  "notes": "A2, A5 and A6 ranks use per-query pseudonymous IDs. A0, A1, A3 and A4 retain saved per-query metrics. Full-pool costs are archived totals.",
   "label_sha256": {
     "G1_instruction.json": "419b7d5e5b309b0f5582961516995ec28cd9da96ceb422f8d943fc4f63512362",
     "G2_instruction.json": "8fb00ecc2c42656750eece0067b97bc1d2b2d315eff716487ae2499e12cfabd2",

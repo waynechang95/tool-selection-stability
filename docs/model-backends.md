@@ -130,7 +130,7 @@ python3.12 -m standalone.strong_baseline.decider_local check \
 
 ## BFCL 閉環與 Gemma
 
-128 工具的論文入口使用 Gemma 4 31B Instruct GGUF Q4_K_M，模型 ID 是 `unsloth/gemma-4-31B-it-GGUF:Q4_K_M`，context 為 32,768 tokens，保留最多 2,048 個輸出 tokens。可從 Unsloth 取得對應的 GGUF。歷史設定沒有固定 GGUF revision，重跑時應記錄實際檔案的 revision 或 SHA-256，以及 llama.cpp 版本。 [Gemma GGUF 來源](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
+128 工具閉環的封存設定標記為 Gemma 4 31B Instruct GGUF Q4_K_M，模型 ID 是 `unsloth/gemma-4-31B-it-GGUF:Q4_K_M`，context 為 32,768 tokens，保留最多 2,048 個輸出 tokens。可從 Unsloth 取得對應的 GGUF。歷史設定沒有固定 GGUF revision，重跑時應記錄實際檔案的 revision 或 SHA-256，以及 llama.cpp 版本。 [Gemma GGUF 來源](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 
 用相符的檔案與支援該模型的 llama.cpp build 啟動：
 
@@ -150,6 +150,8 @@ python3.12 -m standalone.bfcl_expanded.gemma31b_full check \
 ```
 
 `check` 核對 `GET /v1/models` 的精確模型 ID，透過 `POST /apply-template` 與 `POST /tokenize` 計算實際輸入長度，再用 `POST /v1/chat/completions` 檢查能否產生如 `[MathAPI__add(a=2, b=3)]` 的 literal calls 與結束訊號。它也檢查代表性 128 工具提示能放進 context，並完成 LAYA 重排預檢。通過後，沿用相同旗標把階段從 `check` 改為 `run` 才會執行完整批次。 [llama.cpp Server 說明](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) · [BFCL 模型設定](../configs/bfcl_expanded_pool.json) · [128 工具預檢](../standalone/bfcl_expanded/gemma31b_full.py#L90)
+
+近期 BFCL 批次另有 E4B、逐候選 Decider 與 8K Choice。引用時應跟隨各批次所記模型與請求介面，並保留各自的 parser、context 與結案分母。 [近期 BFCL 批次](results/bfcl-recent-graph.md)
 
 ## 遠端 API 與金鑰
 

@@ -10,7 +10,7 @@
 python3 scripts/verify_results.py
 ```
 
-指令會驗證 `artifacts/` 內資料雜湊，再重算四組統計。只核對單組時，可將結果頁的英文檔名（不含副檔名）傳給指令，例如 `python3 scripts/verify_results.py bfcl-graph-fixed-state`。這個入口使用保存的逐題結果與精簡成本，不載入模型。各 manifest 的 `source_sha256` 是歷史輸入的雜湊，可在取得原始批次後驗證；`artifact_sha256` 則對應本 repo 內提供的工件。
+指令要求每個實際讀取的工件都有雜湊，並將重算統計和已封存的摘要對照論文大綱及批次報表所列的參考值。整數以精確值比較，比例容許 0.005 個百分點的顯示誤差。 [參考值與各組來源](../artifacts/expected-results.json)只核對單組時，可將結果頁的英文檔名（不含副檔名）傳給指令，例如 `python3 scripts/verify_results.py bfcl-graph-fixed-state`。這個入口使用保存的逐題結果與精簡成本，不載入模型。各 manifest 的 `source_sha256` 是歷史輸入的雜湊，可在取得原始批次後驗證；`artifact_sha256` 則對應本 repo 內提供的工件。
 
 可另跑一個無模型服務的選擇示例。
 
@@ -35,12 +35,14 @@ python3 scripts/run_laya_pipeline.py --dataset synthetic --backend mock --limit 
 
 模型位置依各機器設定。預設的 MiniLM 相對路徑是 `models/minilm-ce0834f`，並在 [ToolBench 設定](../configs/strong_baseline.json) 和 [BFCL 設定](../configs/bfcl_expanded_pool.json) 保留各自的模型識別與版本。LAYA 下載和 checkpoint 路徑見其 README。完整重跑仍受模型部署、硬體、套件、資料版本和未保存的歷史細節影響，成本以原始環境紀錄解讀。
 
+12/06、12/09 與 12/11 的精簡工件可直接離線核對。完整重播需取得原研究工作區的對應 runner、批次檔案及 BFCL 資料。各工件 manifest 的歷史路徑用於定位與核對來源。 [近期圖比較](results/bfcl-recent-graph.md) · [序列先導](results/bfcl-history-sequence.md)
+
 ## 程式與資料位置
 
 - `src/tool_stability/` 提供共用慣性方法、評估程式與 mock 選擇流程。
 - `standalone/` 保留論文實際使用的 runner 及其相互依賴。
 - `scripts/` 提供離線查證、資料整理、建圖與啟動工具。
 - `configs/` 記錄候選預算、模型識別、資料入口及需依機器調整的路徑。
-- `artifacts/` 保存四組主結果的精簡工件。後續新跑的產物寫到 `results/`。
+- `artifacts/` 保存主結果、合成基準與近期補充結果的精簡工件。後續新跑的產物寫到 `results/`。
 
 外部來源為 [ToolBench](https://github.com/OpenBMB/ToolBench)、[BFCL](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) 及對應的模型供應方。外部資料、模型與完整請求紀錄由各來源個別取得，重新分發前請核對其適用授權及使用條件。

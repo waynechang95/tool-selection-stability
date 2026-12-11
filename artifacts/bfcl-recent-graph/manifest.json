@@ -1,0 +1,18 @@
+{
+  "scope": "development",
+  "source_sha256": {
+    "results/bfcl_1206_fixed128/states.json": "cf3d656f6dcf55564a1749cda030f534df39ed2a0a6ab0a6630de9e3a84633e5",
+    "results/bfcl_1206_fixed128/summary.json": "64ae54b79f8e7085830eb4a1841a1e27fbf90e2219b3bec05d0e35afb44c76dc",
+    "results/bfcl_1206_fixed128/manifest.json": "d58d16673b012e62244532c7cd648897d249f3f0fca7af5013f4a496de4e7498",
+    "results/bfcl_1209_closed25_v2/summary.json": "57b38520a6e0a965aa6c4a1d464f09364e30bf1d8e24416e9177f029e7829030",
+    "results/bfcl_1209_closed25_v2/manifest.json": "8d23161a7d4b992d226444cec320761166aceaabc8bff955cb474f141f63f844",
+    "results/bfcl_1210_closed175_nograph_v2/summary.json": "73567bb66501b8baf954024b845b737d1b036623e8d378e949effe84a9bbf781",
+    "results/bfcl_decider_8k_choice_e4b_closed100_v2/summary.json": "bc00f345ed339fc6e53c13121411d33176d83baeb0d5ceeee1a7c063dac351b2"
+  },
+  "artifact_sha256": {
+    "fixed-states.jsonl": "32917d443d3c10a73cae5913cf45453a495e277732af4489232a51ce069c9a15",
+    "closed-summary.json": "fd5aeb19aa9d62c2ae19e636334e6e83810a5723c0ec91716071e9bd29e89269",
+    "progress-snapshots.json": "3b522acd7f83cddd9da9607724855fc116b9d72e0d8a55ed0633b015c389bf5f"
+  },
+  "notes": "1206 aggregates saved fixed-state scores. 1209 reports saved paired closed-loop counts by generator. The 1210 and E4B 8K progress snapshots retain archived arm and common-completion counts."
+}

@@ -1,0 +1,52 @@
+{
+  "groups": {
+    "31b/B4R_decider": {
+      "planned": 25,
+      "attempted": 25,
+      "completed": 24,
+      "success": 14,
+      "graph_selected_steps": 0,
+      "graph_called_steps": 0
+    },
+    "31b/B4R_graph_decider": {
+      "planned": 25,
+      "attempted": 25,
+      "completed": 24,
+      "success": 14,
+      "graph_selected_steps": 18,
+      "graph_called_steps": 0
+    },
+    "e4b/B4R_decider": {
+      "planned": 25,
+      "attempted": 25,
+      "completed": 14,
+      "success": 5,
+      "graph_selected_steps": 0,
+      "graph_called_steps": 0
+    },
+    "e4b/B4R_graph_decider": {
+      "planned": 25,
+      "attempted": 25,
+      "completed": 15,
+      "success": 4,
+      "graph_selected_steps": 18,
+      "graph_called_steps": 0
+    }
+  },
+  "paired": {
+    "31b": {
+      "common": 24,
+      "both": 14,
+      "base_only": 0,
+      "graph_only": 0,
+      "neither": 10
+    },
+    "e4b": {
+      "common": 14,
+      "both": 4,
+      "base_only": 1,
+      "graph_only": 0,
+      "neither": 9
+    }
+  }
+}

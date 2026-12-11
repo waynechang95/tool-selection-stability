@@ -4,7 +4,7 @@
 
 Tool Invocation Inertia and Dependency Graph Constraints for Enhancing Stability of Large-Scale Agent Tool Selection
 
-大型工具庫讓代理必須決定每一步要看哪些工具。縮短候選清單可以減少模型輸入，也可能移除下一步所需的操作。本研究比較詞彙與向量檢索、依工具輸入與輸出欄位建立的相依圖，以及保留前次選擇的呼叫慣性。評估依序觀察候選覆蓋、有效工具呼叫、任務進展與整題成功。
+大型工具庫讓代理必須決定每一步要看哪些工具。縮短候選清單可以減少模型輸入，也可能移除下一步所需的操作。本研究比較詞彙與向量檢索、依工具輸入與輸出欄位建立的相依圖，以及歷史調用序列對下一工具排序的影響。評估依序觀察候選覆蓋、有效工具呼叫、任務進展與整題成功。
 
 ## 論文架構
 
@@ -23,6 +23,7 @@ Tool Invocation Inertia and Dependency Graph Constraints for Enhancing Stability
 | 初始檢索 | 用原始查詢經 BM25、dense 或 RRF 形成候選。重排從同一份 RRF top-30 取前十名。 | 以整題參考 API 計算 Recall@10、nDCG@10 與 All@10。 |
 | 固定狀態 | 各方法使用同一回合的參考前綴。比較 BM25 與同樣十個名額下的公開圖替換。參考工具用於離線標註。 | 回合內計候選覆蓋、補回與擠出。All@10 先按題聚合，再跨題平均。 |
 | BFCL 閉環 | 每個方法各自重置後端，模型根據當步露出的工具與自身歷史產生工具與參數，執行結果回饋到下一步。 | 每題由 BFCL 檢查器驗證，另記未結案與模型成本。 |
+| 歷史序列 | 固定同一可見前綴與候選預算，比較規格圖、共現及有向轉移。 | 逐決策記錄參考工具順位與補回、擠出。正式閉環另計成敗翻轉。 |
 | 合成工作流 | 在前置條件允許的工具中比較無慣性、固定加分和切換門檻。工具執行依規則更新事實。 | 每次執行記錄任務成功、步數、切換及無進展的呼叫。 |
 
 **相依性圖**使用 BFCL 公開函式文件，將語意族群和型別相容的輸出與輸入欄位連成有向邊。保守替換從 BM25 前五名尋找一跳鄰居，原排名第 11–15 名的合格工具至多替換第十名。兩臂的候選數同為十個。
@@ -36,8 +37,8 @@ Tool Invocation Inertia and Dependency Graph Constraints for Enhancing Stability
 | RQ1　初始檢索能覆蓋多少參考 API？ | [ToolBench 初始檢索與重排](docs/results/toolbench-retrieval.md) |
 | RQ2　公開圖能補回哪些工具，又會擠出哪些命中？ | [BFCL 固定狀態與圖替換](docs/results/bfcl-graph-fixed-state.md) |
 | RQ3　候選預算如何影響成功率與成本？ | [BFCL 閉環候選預算](docs/results/bfcl-candidate-budget.md) |
-| RQ4　保留前次工具何時阻礙任務進展？ | [合成工作流與呼叫慣性](docs/results/synthetic-inertia.md) |
+| RQ4　有向調用順序能否改善下一工具排名？ | [BFCL 歷史序列](docs/results/bfcl-history-sequence.md) · [合成固定沿用基準](docs/results/synthetic-inertia.md) |
 
-現有結果來自開發題組。ToolBench 衡量排名，不涉及 API 執行。BFCL 固定狀態結果依工具池而異，12 題與 40 題閉環圖比較均未觀察到成敗翻轉。合成閉環只有三個獨立工作流。跨任務家族泛化與圖 × 慣性聯合消融仍待驗證。
+現有結果來自開發題組。ToolBench 已有 500 題全池重排對照。BFCL 圖比較依工具池及候選規則解讀，近期 128 工具結果另列。歷史序列先導只有四個可評狀態，正式任務家族保留組與序列閉環仍待驗證。 [BFCL 近期圖比較](docs/results/bfcl-recent-graph.md)
 
-從 repo 根目錄執行 `python3 scripts/verify_results.py` 可離線核對四組結果。每頁另有單組指令、資料來源及程式入口。模型重跑見 [重現指南](docs/reproduction.md)，服務啟動、預檢與 API 金鑰設定見 [模型與後端接法](docs/model-backends.md)。
+從 repo 根目錄執行 `python3 scripts/verify_results.py` 可離線核對主結果、既有基準和近期先導。每頁另有單組指令、資料來源及程式入口。模型重跑見 [重現指南](docs/reproduction.md)，服務啟動、預檢與 API 金鑰設定見 [模型與後端接法](docs/model-backends.md)。
